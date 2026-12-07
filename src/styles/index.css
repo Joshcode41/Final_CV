@@ -17,3 +17,7 @@ html, body { max-width: 100%; overflow-x: clip; }
   padding-left: max(var(--pad-x, 16px), 16px, env(safe-area-inset-left));
   padding-right: max(var(--pad-x, 16px), 16px, env(safe-area-inset-right));
 }
+
+/* Sidebar scrolls internally on desktop without showing a second scrollbar */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

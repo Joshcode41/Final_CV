@@ -5,15 +5,10 @@ import {
   MapPin,
   Download,
   Github,
-  Star,
-  GitFork,
   Award,
   Briefcase,
   BookOpen,
   Code2,
-  Globe,
-  Heart,
-  Languages,
   GraduationCap,
   FolderGit2,
   Wrench,
@@ -30,7 +25,6 @@ import {
   siPython,
   siJavascript,
   siTypescript,
-  siOpenjdk,
   siPhp,
   siC,
   siCplusplus,
@@ -60,6 +54,11 @@ import profileImage from "../assets/profileImage.png";
 // Project Images
 import uapmsImage from "../assets/uapmsImage.png";
 
+// DPRHRS screenshot: drop a file named dprhrsImage.(png|jpg|jpeg|webp) into src/assets and it is used automatically
+const dprhrsImage = Object.values(
+  import.meta.glob<string>("../assets/dprhrsImage.{png,jpg,jpeg,webp}", { eager: true, import: "default" }),
+)[0];
+
 const EMAIL = "joshuaowuonda41@gmail.com";
 const PHONE_DISPLAY = "+254 799 732 318";
 const PHONE_LINK = "+254799732318";
@@ -78,35 +77,51 @@ function SectionHeading({ icon: Icon, children }: { icon: LucideIcon; children: 
   );
 }
 
-// Brand icon rendered as inline SVG (no CDN), always paired with a text label
-function TechIcon({ name, icon }: { name: string; icon: SimpleIcon }) {
-  const color = `#${icon.hex}`;
+// Official Java logo (Devicon, MIT). Simple Icons no longer ships it.
+function JavaLogo({ className }: { className?: string }) {
   return (
-    <li
-      className="flex flex-col items-center justify-center p-3 rounded-lg border border-gray-200 bg-white hover:border-teal-600 text-center"
-      style={{ backgroundColor: `${color}15` }}
-    >
-      <svg
-        aria-hidden="true"
-        focusable="false"
-        viewBox="0 0 24 24"
-        className="w-10 h-10 mb-2"
-        fill={color}
-      >
-        <path d={icon.path} />
-      </svg>
+    <svg aria-hidden="true" focusable="false" viewBox="0 0 128 128" className={className}>
+      <path fill="#0074BD" d="M47.617 98.12s-4.767 2.774 3.397 3.71c9.892 1.13 14.947.968 25.845-1.092 0 0 2.871 1.795 6.873 3.351-24.439 10.47-55.308-.607-36.115-5.969zm-2.988-13.665s-5.348 3.959 2.823 4.805c10.567 1.091 18.91 1.18 33.354-1.6 0 0 1.993 2.025 5.132 3.131-29.542 8.64-62.446.68-41.309-6.336z" />
+      <path fill="#EA2D2E" d="M69.802 61.271c6.025 6.935-1.58 13.17-1.58 13.17s15.289-7.891 8.269-17.777c-6.559-9.215-11.587-13.792 15.635-29.58 0 .001-42.731 10.67-22.324 34.187z" />
+      <path fill="#0074BD" d="M102.123 108.229s3.529 2.91-3.888 5.159c-14.102 4.272-58.706 5.56-71.094.171-4.451-1.938 3.899-4.625 6.526-5.192 2.739-.593 4.303-.485 4.303-.485-4.953-3.487-32.013 6.85-13.743 9.815 49.821 8.076 90.817-3.637 77.896-9.468zM49.912 70.294s-22.686 5.389-8.033 7.348c6.188.828 18.518.638 30.011-.326 9.39-.789 18.813-2.474 18.813-2.474s-3.308 1.419-5.704 3.053c-23.042 6.061-67.544 3.238-54.731-2.958 10.832-5.239 19.644-4.643 19.644-4.643zm40.697 22.747c23.421-12.167 12.591-23.86 5.032-22.285-1.848.385-2.677.72-2.677.72s.688-1.079 2-1.543c14.953-5.255 26.451 15.503-4.823 23.725 0-.002.359-.327.468-.617z" />
+      <path fill="#EA2D2E" d="M76.491 1.587S89.459 14.563 64.188 34.51c-20.266 16.006-4.621 25.13-.007 35.559-11.831-10.673-20.509-20.07-14.688-28.815C58.041 28.42 81.722 22.195 76.491 1.587z" />
+      <path fill="#0074BD" d="M52.214 126.021c22.476 1.437 57-.8 57.817-11.436 0 0-1.571 4.032-18.577 7.231-19.186 3.612-42.854 3.191-56.887.874 0 .001 2.875 2.381 17.647 3.331z" />
+    </svg>
+  );
+}
+
+type Tech = { name: string; icon: SimpleIcon | "java"; color?: string };
+
+// Brand icon rendered as inline SVG (no CDN), always paired with a text label.
+// Every tile shares the same pastel background; only the icon carries brand colour.
+function TechIcon({ name, icon, color }: Tech) {
+  return (
+    <li className="flex flex-col items-center justify-center p-3 rounded-lg border border-teal-100 bg-teal-50 hover:border-teal-600 text-center">
+      {icon === "java" ? (
+        <JavaLogo className="w-10 h-10 mb-2" />
+      ) : (
+        <svg
+          aria-hidden="true"
+          focusable="false"
+          viewBox="0 0 24 24"
+          className="w-10 h-10 mb-2"
+          fill={color ?? `#${icon.hex}`}
+        >
+          <path d={icon.path} />
+        </svg>
+      )}
       <span className="text-sm font-medium text-gray-700">{name}</span>
     </li>
   );
 }
 
-const techIcons: { name: string; icon: SimpleIcon }[] = [
+const techIcons: Tech[] = [
   { name: "Python", icon: siPython },
   { name: "JavaScript", icon: siJavascript },
   { name: "TypeScript", icon: siTypescript },
-  { name: "Java", icon: siOpenjdk },
+  { name: "Java", icon: "java" },
   { name: "PHP", icon: siPhp },
-  { name: "C", icon: siC },
+  { name: "C", icon: siC, color: "#283593" },
   { name: "C++", icon: siCplusplus },
   { name: "HTML5", icon: siHtml5 },
   { name: "CSS3", icon: siCss },
@@ -187,7 +202,7 @@ const skillGroups: { title: string; items: string[] }[] = [
       "Problem-solving & analytical thinking",
       "Team collaboration & communication",
       "Time management & accountability",
-      "Initiative & Support to team",
+      "Initiative and eagerness to learn",
     ],
   },
 ];
@@ -200,14 +215,16 @@ type Project = {
   description: string;
   features: string[];
   tags: string[];
-  // Only set for projects that already had a source link on the site
-  source?: { url: string; stars: number; forks: number };
+  // Only set when a real repository link exists; the Source button is hidden otherwise
+  repoUrl?: string;
 };
 
 const projects: Project[] = [
   {
     title: "DPRHRS Care Network",
     type: "Final Year Project",
+    image: dprhrsImage,
+    imageAlt: "Screenshot of the DPRHRS Care Network web application",
     description:
       "Digital patient referral and interoperable health records system with a rule-based Smart Referral Advisor for healthcare facilities in Kenya.",
     features: [
@@ -217,6 +234,7 @@ const projects: Project[] = [
       "Developed an explainable, rule-based advisor that ranks facilities with visible weights and requires a reason to override.",
       "Built seventeen report builders that hide small counts, and verified the system with automated tests.",
     ],
+    repoUrl: "https://github.com/Joshcode41/DPRIHRS",
     tags: [
       "Python",
       "Django",
@@ -241,7 +259,6 @@ const projects: Project[] = [
       "Implemented the back end with Python and Django REST, with secure database-related queries, and used Git for version control.",
     ],
     tags: ["Python", "Django", "JavaScript", "HTML", "CSS", "Bootstrap"],
-    source: { url: "https://github.com", stars: 0, forks: 0 },
   },
   {
     title: "Online Appointment Scheduling System",
@@ -253,15 +270,6 @@ const projects: Project[] = [
       "Optimized performance to support 50+ concurrent users.",
     ],
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
-    source: { url: "https://github.com", stars: 0, forks: 0 },
-  },
-  {
-    title: "Missing Children Search System",
-    type: "Personal Project (in redevelopment)",
-    description:
-      "Web system to help search for missing children, now being redeveloped with AI enhancement.",
-    features: [],
-    tags: [],
   },
 ];
 
@@ -276,7 +284,7 @@ const achievements: { icon: LucideIcon; title: string; description: string }[] =
     icon: Lightbulb,
     title: "Applied Core Software Engineering Principles",
     description:
-      "Applied agile software development (Scrum), requirements gathering, and quantitative problem-solving techniques across academic and personal projects to deliver robust and efficient software solutions.",
+      "Applied agile software development (Scrum), requirements gathering, and problem-solving techniques across academic and personal projects to deliver robust and efficient software solutions.",
   },
   {
     icon: Database,
@@ -294,7 +302,7 @@ const achievements: { icon: LucideIcon; title: string; description: string }[] =
     icon: MonitorCheck,
     title: "Web Application Development & Testing",
     description:
-      "Developed responsive and accessible web application functionally and debugged using to improve performance validation, and usability.",
+      "Built responsive, accessible web applications, then tested and debugged them to improve performance and usability.",
   },
 ];
 
@@ -312,24 +320,28 @@ export default function App() {
     <div className="min-h-[100dvh] bg-gray-50">
       <div className="max-w-7xl mx-auto grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)]">
         {/* Sidebar / profile card: first on mobile, right-hand sticky column on desktop */}
-        <aside className="min-w-0 bg-teal-700 text-white safe-x [--pad-x:1.5rem] min-[900px]:[--pad-x:2rem] py-8 min-[900px]:order-2 min-[900px]:sticky min-[900px]:top-0 min-[900px]:self-start min-[900px]:max-h-[100dvh] min-[900px]:min-h-[100dvh] min-[900px]:overflow-y-auto">
-          <header className="text-center mb-6">
-            <div className="w-32 h-32 rounded-full bg-white mx-auto mb-4 overflow-hidden border-4 border-white shadow-lg">
+        <aside className="min-w-0 bg-teal-700 text-white safe-x [--pad-x:1.5rem] min-[900px]:[--pad-x:1.75rem] py-8 min-[900px]:py-[clamp(0.75rem,2dvh,2rem)] flex flex-col gap-6 min-[900px]:gap-[clamp(0.5rem,1.6dvh,1.5rem)] min-[900px]:order-2 min-[900px]:sticky min-[900px]:top-0 min-[900px]:self-start min-[900px]:h-[100dvh] min-[900px]:overflow-y-auto no-scrollbar">
+          {/* Photo, name, title */}
+          <header className="text-center">
+            <div className="w-28 h-28 min-[900px]:w-[clamp(4rem,11dvh,7rem)] min-[900px]:h-[clamp(4rem,11dvh,7rem)] rounded-full bg-white mx-auto mb-3 overflow-hidden border-4 border-white shadow-lg">
               <img
                 src={profileImage}
                 alt="Photo of Joshua Owuonda"
                 className="w-full h-full object-cover"
               />
             </div>
-            <h1 className="text-2xl font-bold mb-1">Joshua Owuonda</h1>
-            <p className="text-teal-100 mb-4">Junior Software Engineer</p>
+            <h1 className="text-2xl font-bold">Joshua Owuonda</h1>
+            <p className="text-teal-100">Junior Software Engineer</p>
+          </header>
 
-            {/* Contact details */}
-            <ul className="text-left text-base space-y-1 mb-4">
+          {/* Contact information */}
+          <section aria-labelledby="sidebar-contact">
+            <h2 id="sidebar-contact" className="text-xs font-semibold uppercase tracking-wider text-teal-100 mb-2">Contact</h2>
+            <ul className="text-base">
               <li>
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="flex items-center gap-2 min-h-11 hover:text-teal-100 wrap-anywhere"
+                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 hover:text-teal-100 wrap-anywhere"
                 >
                   <Mail aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span className="min-w-0">{EMAIL}</span>
@@ -338,13 +350,13 @@ export default function App() {
               <li>
                 <a
                   href={`tel:${PHONE_LINK}`}
-                  className="flex items-center gap-2 min-h-11 hover:text-teal-100"
+                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 hover:text-teal-100"
                 >
                   <Phone aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span>{PHONE_DISPLAY}</span>
                 </a>
               </li>
-              <li className="flex items-center gap-2 min-h-11">
+              <li className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8">
                 <MapPin aria-hidden="true" className="w-4 h-4 shrink-0" />
                 <span>Nairobi, Kenya</span>
               </li>
@@ -353,40 +365,75 @@ export default function App() {
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 min-h-11 hover:text-teal-100 wrap-anywhere"
+                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 hover:text-teal-100 wrap-anywhere"
                 >
                   <Github aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span className="min-w-0">{GITHUB_DISPLAY}</span>
                 </a>
               </li>
             </ul>
+          </section>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col gap-3">
-              <a
-                href={`mailto:${EMAIL}`}
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md bg-white text-teal-700 font-medium hover:bg-teal-50"
-              >
-                <Mail aria-hidden="true" className="w-4 h-4" />
-                Contact Me
-              </a>
-              <a
-                href={cvPdf}
-                download="Joshua_Owuonda_CV.pdf"
-                target="_blank"
-                rel="noopener"
-                className="inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md bg-white text-teal-700 font-medium border border-teal-200 hover:bg-teal-50"
-              >
-                <Download aria-hidden="true" className="w-4 h-4" />
-                Download CV (PDF)
-              </a>
-            </div>
-          </header>
+          {/* Action buttons */}
+          <div className="flex flex-col gap-2">
+            <a
+              href="mailto:joshuaowuonda41@gmail.com"
+              className="inline-flex items-center justify-center gap-2 min-h-11 min-[900px]:min-h-10 px-4 rounded-md bg-white text-teal-700 font-medium hover:bg-teal-50"
+            >
+              <Mail aria-hidden="true" className="w-4 h-4" />
+              Contact Me
+            </a>
+            <a
+              href={cvPdf}
+              download="Joshua_Owuonda_CV.pdf"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 min-h-11 min-[900px]:min-h-10 px-4 rounded-md bg-white text-teal-700 font-medium border border-teal-200 hover:bg-teal-50"
+            >
+              <Download aria-hidden="true" className="w-4 h-4" />
+              Download CV (PDF)
+            </a>
+          </div>
+
+          {/* Languages */}
+          <section aria-labelledby="sidebar-languages">
+            <h2 id="sidebar-languages" className="text-xs font-semibold uppercase tracking-wider text-teal-100 mb-2">Languages</h2>
+            <ul className="space-y-2">
+              {languages.map((language) => (
+                <li key={language}>
+                  <p className="text-sm mb-1">{language} (fluent)</p>
+                  <div className="flex gap-1" aria-hidden="true">
+                    {[...Array(5)].map((_, i) => (
+                      <div key={i} className="w-full h-1.5 bg-teal-100 rounded"></div>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Interests & Hobbies */}
+          <section aria-labelledby="sidebar-interests">
+            <h2 id="sidebar-interests" className="text-xs font-semibold uppercase tracking-wider text-teal-100 mb-2">Interests & Hobbies</h2>
+            <ul className="grid grid-cols-2 gap-2">
+              {interests.map((interest) => {
+                const Icon = interest.icon;
+                return (
+                  <li key={interest.label} className="flex items-center gap-2 min-w-0 text-sm">
+                    <span className="w-8 h-8 bg-teal-600 rounded-full flex items-center justify-center shrink-0">
+                      <Icon aria-hidden="true" className="w-4 h-4 text-white" />
+                    </span>
+                    <span className="min-w-0">{interest.label}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
 
           {/* Fun Fact */}
-          <div className="bg-teal-600 p-4 rounded-lg">
-            <p className="text-lg font-bold mb-2 text-center">Fun Fact:</p>
-            <p className="text-center text-base">
+          <div className="bg-teal-600 p-4 min-[900px]:p-3 rounded-lg">
+            <p className="text-xs font-semibold uppercase tracking-wider text-teal-100 mb-1 text-center">Fun Fact</p>
+            <p className="text-center text-sm">
               I treat coding like a puzzle, I don’t stop until every piece fits perfectly.
             </p>
           </div>
@@ -399,21 +446,20 @@ export default function App() {
             <SectionHeading icon={Code2}>Career Profile</SectionHeading>
             <div className="text-gray-700 space-y-3 mt-6">
               <p>
-                Junior Software Engineer and final-year Business Information Technology student at Strathmore
-                University, with hands-on experience building full-stack web applications in Python, Django,
-                Vue.js, React and PostgreSQL.
+                Junior Software Engineer with hands-on experience building full-stack web applications in Python,
+                Django, Vue.js, React and PostgreSQL. I design, build and test secure, user-focused systems, from
+                database design and REST APIs to responsive front ends.
               </p>
               <p>
-                I designed and built DPRHRS, a digital patient referral and health records system with a
-                rule-based referral advisor, role-based access control and end-to-end encryption, as my
-                final-year project. I also completed a software engineer traineeship at Masterspace Solutions,
-                where I helped build internal applications for company operations.
+                I built DPRHRS, a digital patient referral and health records system with a rule-based referral
+                advisor, role-based access control and end-to-end encryption, and completed a software engineer
+                traineeship at Masterspace Solutions, building internal applications and documenting the data model
+                of an ERP system.
               </p>
               <p>
-                I work well in teams, communicate clearly and learn quickly. My back-end experience covers
-                Django, Flask and Node.js, and my front-end work uses Vue.js, React, HTML and CSS. I am looking
-                for a junior software or web development role where I can keep growing while delivering
-                reliable, user-focused software.
+                My back-end experience covers Django, Flask and Node.js, and my front-end work uses Vue.js, React,
+                HTML and CSS. I work well in teams, communicate clearly and learn quickly. I am looking for a junior
+                software development role where I can deliver reliable software and keep growing.
               </p>
             </div>
           </section>
@@ -424,8 +470,8 @@ export default function App() {
 
             <article className="bg-white border border-gray-200 rounded-lg p-4 sm:p-6 mt-6 hover:border-teal-600">
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 bg-orange-500 rounded-lg hidden sm:flex items-center justify-center shrink-0">
-                  <Award aria-hidden="true" className="w-6 h-6 text-white" />
+                <div className="w-12 h-12 bg-teal-600 rounded-lg hidden sm:flex items-center justify-center shrink-0">
+                  <Briefcase aria-hidden="true" className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
@@ -441,8 +487,30 @@ export default function App() {
                   </div>
                   <ul className="text-gray-700 space-y-2 mt-4 list-disc pl-5">
                     <li>Built internal applications to support company operations.</li>
-                    <li>Developed scalable software solutions using modern programming languages and frameworks.</li>
-                    <li>Collaborated with cross-functional teams to deliver quality software on time.</li>
+                    <li>
+                      Documented the entity relationship diagrams (ERD) of an ERP system built with Django, covering
+                      the Finance, Inventory, Manufacturing and HRM modules: tables, keys, relationships, indexes and
+                      integration points with other services.
+                    </li>
+                    <li>
+                      Reviewed Django models, serializers and API viewsets to map how invoices, payments, stock,
+                      production batches, payroll and leave data connect.
+                    </li>
+                    <li>
+                      Authored the finance audit and fix documentation: identified gaps in payment validation, stock
+                      synchronisation and approval workflows, and wrote the fixes, implementation steps and test plans
+                      to close them.
+                    </li>
+                    <li>Collaborated with cross-functional teams through Git to deliver quality software and documentation on time.</li>
+                  </ul>
+                  <ul className="flex flex-wrap gap-2 mt-4" aria-label="Tags">
+                    {["Django", "PostgreSQL", "ERD", "REST API", "Git"].map((tag) => (
+                      <li key={tag}>
+                        <Badge variant="outline" className="text-teal-700 border-teal-600 whitespace-normal">
+                          {tag}
+                        </Badge>
+                      </li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -458,8 +526,7 @@ export default function App() {
               </h3>
               <p className="text-gray-600">Strathmore University, Nairobi, Kenya</p>
               <p className="text-gray-500">
-                <time dateTime="2023-06">June 2023</time> - <time dateTime="2027-06">June 2027</time> (expected
-                graduation)
+                Expected graduation <time dateTime="2027-07">July 2027</time>
               </p>
             </article>
           </section>
@@ -468,11 +535,11 @@ export default function App() {
           <section id="projects" className="mb-12">
             <SectionHeading icon={FolderGit2}>Projects</SectionHeading>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 items-stretch gap-6 md:gap-8 mt-6">
               {projects.map((project) => (
                 <article
                   key={project.title}
-                  className="min-w-0 border border-gray-200 rounded-lg overflow-hidden hover:border-teal-600 flex flex-col"
+                  className="min-w-0 h-full border border-gray-200 rounded-lg overflow-hidden hover:border-teal-600 flex flex-col"
                 >
                   {project.image && (
                     <div className="h-48 w-full overflow-hidden bg-gray-100">
@@ -512,21 +579,11 @@ export default function App() {
                       </div>
                     )}
 
-                    {/* GitHub Stats */}
-                    {project.source && (
-                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-gray-200">
-                        <div className="flex items-center gap-4 text-sm text-gray-600">
-                          <span className="flex items-center gap-1">
-                            <Star aria-hidden="true" className="w-4 h-4" />
-                            {project.source.stars} stars
-                          </span>
-                          <span className="flex items-center gap-1">
-                            <GitFork aria-hidden="true" className="w-4 h-4" />
-                            {project.source.forks} forks
-                          </span>
-                        </div>
+                    {/* Source link, only when a real repository exists */}
+                    {project.repoUrl && (
+                      <div className="mt-auto flex justify-end pt-4 border-t border-gray-200">
                         <a
-                          href={project.source.url}
+                          href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex items-center gap-2 min-h-11 px-4 border border-gray-300 rounded-md hover:bg-gray-50 hover:border-teal-600 text-sm"
@@ -548,7 +605,7 @@ export default function App() {
 
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-3 mt-6">
               {techIcons.map((tech) => (
-                <TechIcon key={tech.name} name={tech.name} icon={tech.icon} />
+                <TechIcon key={tech.name} {...tech} />
               ))}
             </ul>
 
@@ -593,43 +650,8 @@ export default function App() {
             </ul>
           </section>
 
-          {/* Languages */}
-          <section id="languages" className="mb-12">
-            <SectionHeading icon={Languages}>Languages</SectionHeading>
-            <ul className="space-y-4 mt-6 max-w-md">
-              {languages.map((language) => (
-                <li key={language}>
-                  <p className="text-gray-700 mb-2">{language} (fluent)</p>
-                  <div className="flex gap-1" aria-hidden="true">
-                    {[...Array(5)].map((_, i) => (
-                      <div key={i} className="w-full h-2 bg-teal-600 rounded"></div>
-                    ))}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          {/* Interests & Hobbies */}
-          <section id="interests" className="mb-12">
-            <SectionHeading icon={Heart}>Interests & Hobbies</SectionHeading>
-            <ul className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-              {interests.map((interest) => {
-                const Icon = interest.icon;
-                return (
-                  <li key={interest.label} className="flex flex-col items-center text-center">
-                    <div className="w-12 h-12 bg-teal-50 rounded-full flex items-center justify-center mb-2">
-                      <Icon aria-hidden="true" className="w-6 h-6 text-teal-700" />
-                    </div>
-                    <span className="text-gray-700">{interest.label}</span>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-
           {/* Blogs */}
-          <section id="blogs" className="mb-12">
+          <section id="blogs">
             <SectionHeading icon={BookOpen}>Blogs</SectionHeading>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
@@ -662,42 +684,6 @@ export default function App() {
             </div>
           </section>
 
-          {/* Contact */}
-          <section id="contact">
-            <SectionHeading icon={Mail}>Contact</SectionHeading>
-            <ul className="mt-6 space-y-1 text-gray-700">
-              <li>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="inline-flex items-center gap-2 min-h-11 hover:text-teal-700 wrap-anywhere"
-                >
-                  <Mail aria-hidden="true" className="w-5 h-5 text-teal-600 shrink-0" />
-                  <span className="min-w-0">Email: {EMAIL}</span>
-                </a>
-              </li>
-              <li>
-                <a href={`tel:${PHONE_LINK}`} className="inline-flex items-center gap-2 min-h-11 hover:text-teal-700">
-                  <Phone aria-hidden="true" className="w-5 h-5 text-teal-600 shrink-0" />
-                  <span>Phone: {PHONE_DISPLAY}</span>
-                </a>
-              </li>
-              <li className="flex items-center gap-2 min-h-11">
-                <Globe aria-hidden="true" className="w-5 h-5 text-teal-600 shrink-0" />
-                <span>Location: Nairobi, Kenya</span>
-              </li>
-              <li>
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-11 hover:text-teal-700 wrap-anywhere"
-                >
-                  <Github aria-hidden="true" className="w-5 h-5 text-teal-600 shrink-0" />
-                  <span className="min-w-0">GitHub: {GITHUB_DISPLAY}</span>
-                </a>
-              </li>
-            </ul>
-          </section>
         </main>
       </div>
 
