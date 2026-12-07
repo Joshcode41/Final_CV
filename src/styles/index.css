@@ -1,3 +1,23 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* Static site: no animations, transitions or smooth scrolling anywhere */
+*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html { scroll-behavior: auto; }
+
+/* Never allow sideways scrolling (clip, unlike hidden, keeps the sticky sidebar working) */
+html, body { max-width: 100%; overflow-x: clip; }
+
+/* Long text such as emails and URLs must wrap */
+.wrap-anywhere { overflow-wrap: anywhere; }
+
+/* Respect phone safe areas */
+.safe-x {
+  padding-left: max(var(--pad-x, 16px), 16px, env(safe-area-inset-left));
+  padding-right: max(var(--pad-x, 16px), 16px, env(safe-area-inset-right));
+}
+
+/* Sidebar scrolls internally on desktop without showing a second scrollbar */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
