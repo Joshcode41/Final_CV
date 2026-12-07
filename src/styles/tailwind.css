@@ -1,2 +1,5 @@
 @import 'tailwindcss' source(none);
 @source '../**/*.{js,ts,jsx,tsx}';
+
+/* Desktop screens that are short (e.g. 768px laptops): tighten the sidebar so it fits without scrolling */
+@custom-variant short (@media (min-width: 900px) and (max-height: 820px));

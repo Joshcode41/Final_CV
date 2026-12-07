@@ -322,14 +322,14 @@ export default function App() {
     <div className="min-h-[100dvh] bg-gray-50">
       <div className="max-w-7xl mx-auto grid grid-cols-1 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(18rem,22rem)]">
         {/* Sidebar / profile card: first on mobile, right-hand sticky column on desktop */}
-        <aside className="min-w-0 bg-teal-700 text-white safe-x [--pad-x:1.5rem] min-[900px]:[--pad-x:1.75rem] py-8 min-[900px]:py-[clamp(0.75rem,2dvh,2rem)] flex flex-col gap-6 min-[900px]:gap-[clamp(0.5rem,1.6dvh,1.5rem)] min-[900px]:order-2 min-[900px]:sticky min-[900px]:top-0 min-[900px]:self-start min-[900px]:h-[100dvh] min-[900px]:overflow-y-auto no-scrollbar">
+        <aside className="min-w-0 bg-teal-700 text-white safe-x [--pad-x:1.5rem] min-[900px]:[--pad-x:1.75rem] py-8 min-[900px]:py-[clamp(0.75rem,2dvh,2rem)] flex flex-col gap-6 min-[900px]:gap-[clamp(0.5rem,1.6dvh,1.5rem)] short:gap-2 short:py-2.5 min-[900px]:order-2 min-[900px]:sticky min-[900px]:top-0 min-[900px]:self-start min-[900px]:h-[100dvh] min-[900px]:overflow-y-auto no-scrollbar">
           {/* Photo, name, title */}
           <header className="text-center">
-            <div className="w-28 h-28 min-[900px]:w-[clamp(4rem,11dvh,7rem)] min-[900px]:h-[clamp(4rem,11dvh,7rem)] rounded-full bg-white mx-auto mb-3 overflow-hidden border-4 border-white shadow-lg">
+            <div className="w-[clamp(140px,45vw,200px)] min-[900px]:w-[clamp(140px,20dvh,200px)] aspect-square shrink-0 rounded-full bg-white mx-auto mb-3 overflow-hidden border-4 border-white shadow-lg">
               <img
                 src={profileImage}
                 alt="Photo of Joshua Owuonda"
-                className="w-full h-full object-cover"
+                className="block w-full h-full object-cover object-[center_20%]"
               />
             </div>
             <h1 className="text-2xl font-bold">Joshua Owuonda</h1>
@@ -343,7 +343,7 @@ export default function App() {
               <li>
                 <a
                   href={`mailto:${EMAIL}`}
-                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 hover:text-teal-100 wrap-anywhere"
+                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 short:min-h-7 hover:text-teal-100 wrap-anywhere"
                 >
                   <Mail aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span className="min-w-0">{EMAIL}</span>
@@ -352,13 +352,13 @@ export default function App() {
               <li>
                 <a
                   href={`tel:${PHONE_LINK}`}
-                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 hover:text-teal-100"
+                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 short:min-h-7 hover:text-teal-100"
                 >
                   <Phone aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span>{PHONE_DISPLAY}</span>
                 </a>
               </li>
-              <li className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8">
+              <li className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 short:min-h-7">
                 <MapPin aria-hidden="true" className="w-4 h-4 shrink-0" />
                 <span>Nairobi, Kenya</span>
               </li>
@@ -367,7 +367,7 @@ export default function App() {
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 hover:text-teal-100 wrap-anywhere"
+                  className="flex items-center gap-2 min-h-11 min-[900px]:min-h-8 short:min-h-7 hover:text-teal-100 wrap-anywhere"
                 >
                   <Github aria-hidden="true" className="w-4 h-4 shrink-0" />
                   <span className="min-w-0">{GITHUB_DISPLAY}</span>
@@ -380,7 +380,7 @@ export default function App() {
           <div className="flex flex-col gap-2">
             <a
               href="mailto:joshuaowuonda41@gmail.com"
-              className="inline-flex items-center justify-center gap-2 min-h-11 min-[900px]:min-h-10 px-4 rounded-md bg-white text-teal-700 font-medium hover:bg-teal-50"
+              className="inline-flex items-center justify-center gap-2 min-h-11 min-[900px]:min-h-10 short:min-h-9 px-4 rounded-md bg-white text-teal-700 font-medium hover:bg-teal-50"
             >
               <Mail aria-hidden="true" className="w-4 h-4" />
               Contact Me
@@ -390,7 +390,7 @@ export default function App() {
               download="Joshua_Owuonda_CV.pdf"
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center justify-center gap-2 min-h-11 min-[900px]:min-h-10 px-4 rounded-md bg-white text-teal-700 font-medium border border-teal-200 hover:bg-teal-50"
+              className="inline-flex items-center justify-center gap-2 min-h-11 min-[900px]:min-h-10 short:min-h-9 px-4 rounded-md bg-white text-teal-700 font-medium border border-teal-200 hover:bg-teal-50"
             >
               <Download aria-hidden="true" className="w-4 h-4" />
               Download CV (PDF)
@@ -433,7 +433,7 @@ export default function App() {
           </section>
 
           {/* Fun Fact */}
-          <div className="bg-teal-600 p-4 min-[900px]:p-3 rounded-lg">
+          <div className="bg-teal-600 p-4 min-[900px]:p-3 short:p-2 rounded-lg">
             <p className="text-xs font-semibold uppercase tracking-wider text-teal-100 mb-1 text-center">Fun Fact</p>
             <p className="text-center text-sm">
               I treat coding like a puzzle, I don’t stop until every piece fits perfectly.
