@@ -258,6 +258,7 @@ const projects: Project[] = [
       "Created a student dashboard and role-specific access for students, lecturers and administrators.",
       "Implemented the back end with Python and Django REST, with secure database-related queries, and used Git for version control.",
     ],
+    repoUrl: "https://github.com/Joshcode41/UAPMS",
     tags: ["Python", "Django", "JavaScript", "HTML", "CSS", "Bootstrap"],
   },
   {
@@ -269,6 +270,7 @@ const projects: Project[] = [
       "Added real-time face detection with OpenCV and user-specific dashboards for students, lecturers and administrators.",
       "Optimized performance to support 50+ concurrent users.",
     ],
+    repoUrl: "https://github.com/Joshcode41/my_Schedular_I.S_project",
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
   },
 ];
